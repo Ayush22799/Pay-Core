@@ -18,7 +18,7 @@ public class BankAccount {
     }
 
     public void withdraw(long amountInMinorUnits){
-        if(amountInMinorUnits<=0) throw new IllegalArgumentException("Withdrawl amount must be positive");
+        if(amountInMinorUnits <= 0) throw new IllegalArgumentException("Withdrawal amount must be positive");
         if(amountInMinorUnits > this.balanceInMinorUnits) throw new IllegalArgumentException("Insufficient Balance");
         balanceInMinorUnits -= amountInMinorUnits;
     }
