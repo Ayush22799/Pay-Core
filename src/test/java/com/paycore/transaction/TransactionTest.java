@@ -1,8 +1,5 @@
-package com.paycore.account.transaction;
+package com.paycore.transaction;
 
-import com.paycore.transaction.Transaction;
-import com.paycore.transaction.TransactionStatus;
-import com.paycore.transaction.TransactionType;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

@@ -1,5 +1,6 @@
 package com.paycore.account;
 
+import com.paycore.exception.InsufficientFundsException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -15,9 +16,9 @@ public class BankAccountTest {
 
     @Test
     public void validateInsufficientBalance(){
-        BankAccount account = new BankAccount(101, 5000);
-        Assertions.assertThrows(IllegalArgumentException.class, () -> account.withdraw(7000));
-        Assertions.assertEquals(5000, account.getBalanceInMinorUnits());
+        BankAccount account = new BankAccount(101, 1000);
+        Assertions.assertThrows(InsufficientFundsException.class, () -> account.withdraw(1500));
+        Assertions.assertEquals(1000, account.getBalanceInMinorUnits());
     }
 
     @Test
@@ -52,7 +53,7 @@ public class BankAccountTest {
     }
 
     @Test
-    public void validateFullBalanceWithdrawal() {
+    public void validateFullBalanceWithdrawal() throws InsufficientFundsException {
         BankAccount account = new BankAccount(101, 5000);
 
         account.withdraw(5000);

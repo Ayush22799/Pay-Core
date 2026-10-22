@@ -1,10 +1,11 @@
 package com.paycore.transaction;
 
 import com.paycore.account.BankAccount;
+import com.paycore.exception.InsufficientFundsException;
 
 public class TransactionService {
 
-    public static Transaction processWithdrawal(BankAccount account, long transactionId, long amountInMinorUnits) {
+    public static TransactionResult processWithdrawal(BankAccount account, long transactionId, long amountInMinorUnits) {
         if (account == null) {
             throw new IllegalArgumentException("Bank account cannot be null");
         }
@@ -12,12 +13,12 @@ public class TransactionService {
         Transaction transaction = new Transaction(transactionId, account.getAccountId(), amountInMinorUnits, TransactionType.WITHDRAWAL);
         try {
             account.withdraw(amountInMinorUnits);
-            transaction.markSuccessful();
         }
-        catch (IllegalArgumentException iae){
+        catch (InsufficientFundsException e){
             transaction.markFailed();
-            throw iae;
+            return TransactionResult.failure(transaction, TransactionFailureReason.INSUFFICIENT_FUNDS);
         }
-        return transaction;
+        transaction.markSuccessful();
+        return TransactionResult.success(transaction);
     }
 }

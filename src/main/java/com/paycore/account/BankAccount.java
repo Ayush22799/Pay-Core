@@ -1,5 +1,7 @@
 package com.paycore.account;
 
+import com.paycore.exception.InsufficientFundsException;
+
 public class BankAccount {
 
     private final long accountId;
@@ -17,9 +19,9 @@ public class BankAccount {
         balanceInMinorUnits = Math.addExact(amountInMinorUnits, balanceInMinorUnits);
     }
 
-    public void withdraw(long amountInMinorUnits){
+    public void withdraw(long amountInMinorUnits) throws InsufficientFundsException {
         if(amountInMinorUnits <= 0) throw new IllegalArgumentException("Withdrawal amount must be positive");
-        if(amountInMinorUnits > this.balanceInMinorUnits) throw new IllegalArgumentException("Insufficient Balance");
+        if(amountInMinorUnits > this.balanceInMinorUnits) throw new InsufficientFundsException("Insufficient Balance");
         balanceInMinorUnits -= amountInMinorUnits;
     }
 
